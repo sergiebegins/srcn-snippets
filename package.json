@@ -1,0 +1,55 @@
+{
+  "name": "srcn-snippets",
+  "displayName": "Code Block Snippets",
+  "description": "Save selected code with a name and insert it later by typing that name.",
+  "version": "0.0.1",
+  "publisher": "local",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:codeBlockSnippets.saveSelection",
+    "onCommand:codeBlockSnippets.replaceName",
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "codeBlockSnippets.saveSelection",
+        "title": "Code Block Snippets: Save Selected Code"
+      },
+      {
+        "command": "codeBlockSnippets.replaceName",
+        "title": "Code Block Snippets: Replace Name With Saved Code"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "codeBlockSnippets.saveSelection",
+        "key": "ctrl+alt+s",
+        "mac": "cmd+alt+s",
+        "when": "editorTextFocus && editorHasSelection"
+      },
+      {
+        "command": "codeBlockSnippets.replaceName",
+        "key": "ctrl+alt+r",
+        "mac": "cmd+alt+r",
+        "when": "editorTextFocus"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "^20.17.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.7.2"
+  }
+}
